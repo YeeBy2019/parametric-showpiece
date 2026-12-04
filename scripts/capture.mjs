@@ -93,8 +93,10 @@ const info = await page.evaluate(() => {
   const actual = Object.keys(s.parts || {});
 
   let triangles = 0;
+  let meshCount = 0;
   s.scene?.traverse?.((o) => {
     if (!o.isMesh || !o.geometry) return;
+    meshCount++;
     const g = o.geometry;
     triangles += g.index ? g.index.count / 3 : (g.attributes?.position?.count || 0) / 3;
   });
@@ -108,6 +110,7 @@ const info = await page.evaluate(() => {
     undeclared: actual.filter((n) => !declared.includes(n)),
     anchors: Object.keys(s.anchors || {}),
     triangles: Math.round(triangles),
+    meshCount,
     views: s.views || [],
     hasSeek: typeof s.seek === 'function',
   };
@@ -145,8 +148,8 @@ fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 
 console.log(`Captured ${shots.length} views into ${outDir}`);
 if (info.hook) {
   console.log(
-    `Parts: ${info.declaredParts} declared, ${info.meshes} meshes, ` +
-    `${info.triangles} triangles, ${info.anchors.length} anchors`,
+    `Parts: ${info.declaredParts} declared, ${info.meshes} registered, ` +
+    `${info.meshCount} meshes in scene, ${info.triangles} triangles, ${info.anchors.length} anchors`,
   );
   if (info.missing.length) console.log('MISSING from scene: ' + info.missing.join(', '));
   if (info.undeclared.length) console.log('UNDECLARED in scene: ' + info.undeclared.join(', '));

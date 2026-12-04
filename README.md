@@ -36,9 +36,9 @@ The cost is that pure code does not reach the realism of a 3D scan. What it buys
 
 Full rules live in [SKILL.md](SKILL.md) and [references/](references/).
 
-The same eight moves on a different subject — a gothic tower whose windows all come from one two-centred arch generator:
+The same eight moves at building scale — 196 meshes, three recessed portals, a sixteen-spoke rose, two towers over a 58 m nave, all derived from one two-centred arch generator:
 
-![A gothic tower built entirely in code](assets/gothic-tower.png)
+![A gothic cathedral west front built entirely in code](assets/cathedral-west-front.png)
 
 ## Install
 
