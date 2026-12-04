@@ -6,20 +6,20 @@
 
 ![A brass gimbal built entirely in code, rotating on a turntable](assets/gimbal-turntable.gif)
 
-An agent skill that turns "make a stunning 3D thing" into a repeatable engineering pipeline. It is distilled from how a handful of the most admired code-only 3D projects on GitHub actually work — not from generic modeling advice.
+An agent skill that turns "make a stunning 3D thing" into a set of steps you can repeat. It is built from how a handful of the most-starred code-only 3D projects on GitHub actually work, not from generic modeling advice.
 
-The output is not a mesh. It is a runnable project: a **design contract**, a small set of **generators**, a **semantic part tree**, **substance-based materials**, a **generated light world**, and **verification evidence** that someone actually looked at the render.
+The output is not a mesh but a runnable project: a design contract, a few generators, a named part tree, materials described by substance, a generated light rig, and a verification record showing that someone actually looked at the render.
 
 ## Why code-only
 
-A downloaded `.glb` is a finished answer. A parametric model is a question you can keep asking:
+A downloaded `.glb` is finished; you cannot change it. A parametric model you can keep changing:
 
 - change one dimension and the whole object rebuilds, with joints, grain and UVs intact;
 - a seed produces a repeatable individual, so `createSubject(id, { seed })` gives you a reproducible family, not a single asset;
 - parts have names, so the scene can be exploded, inspected, attached to and animated;
 - the entire model is text — diffable, reviewable, version-controllable.
 
-The trade-off is honest: pure code does not reach the realism of a 3D scan. What it buys is zero asset dependencies, unlimited variation, and geometry whose every decision can be traced back to a parameter.
+The cost is that pure code does not reach the realism of a 3D scan. What it buys is zero asset dependencies and geometry whose every decision can be traced back to a parameter.
 
 ## The eight moves
 
