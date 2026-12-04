@@ -4,6 +4,8 @@
 
 [简体中文](README.zh.md) · [SKILL.md](SKILL.md) · [Sources & credits](SOURCES.md)
 
+![A brass gimbal built entirely in code, rotating on a turntable](assets/gimbal-turntable.gif)
+
 An agent skill that turns "make a stunning 3D thing" into a repeatable engineering pipeline. It is distilled from how a handful of the most admired code-only 3D projects on GitHub actually work — not from generic modeling advice.
 
 The output is not a mesh. It is a runnable project: a **design contract**, a small set of **generators**, a **semantic part tree**, **substance-based materials**, a **generated light world**, and **verification evidence** that someone actually looked at the render.
@@ -33,6 +35,10 @@ The trade-off is honest: pure code does not reach the realism of a 3D scan. What
 | 8 | Verification | turntable, close-ups, silhouette, anchor and replay checks |
 
 Full rules live in [SKILL.md](SKILL.md) and [references/](references/).
+
+The same eight moves on a different subject — a gothic tower whose windows all come from one two-centred arch generator:
+
+![A gothic tower built entirely in code](assets/gothic-tower.png)
 
 ## Install
 
