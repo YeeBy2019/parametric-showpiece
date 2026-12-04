@@ -23,6 +23,7 @@ const files = {
       dev: 'vite',
       build: 'vite build',
       verify: 'node scripts/audit.mjs .',
+      check: 'node scripts/check-contract.mjs src/design-contract.js',
     },
     dependencies: { three: '^0.180.0' },
     devDependencies: { vite: '^7.0.0' },
@@ -53,7 +54,14 @@ export const CONTRACT = {
   },
   anchors: {},
 
+  levels: { base: 0, top: 2 },
+
   motion: { periodSeconds: 12 },
+
+  // Clearances and adjacencies that must hold. buildModel() refuses to run when one fails.
+  constraints: [
+    (d) => ({ ok: d.body.height > 0, msg: 'body height ' + d.body.height + ' m' }),
+  ],
 };
 `,
 
@@ -95,6 +103,10 @@ import { gridGeometry } from './mesh-kit.js';
 
 // One generator, driven by the contract. No numbers invented here.
 export function buildModel() {
+  for (const c of CONTRACT.constraints ?? []) {
+    const r = c(CONTRACT.dims, CONTRACT);
+    if (!r.ok) throw new Error('Constraint failed: ' + r.msg);
+  }
   const { body } = CONTRACT.dims;
   const group = new THREE.Group();
   const geo = gridGeometry((u, v) => {
@@ -204,14 +216,36 @@ const hasSeed = /seed\\s*:/.test(code) || /seeded\\(/.test(code);
 const hasParts = /parts\\s*:\\s*\\[/.test(code)
   || (/names\\s*:\\s*\\[/.test(code) && /meshesPerPart\\s*:/.test(code));
 const hasHook = /__showpiece/.test(code) && /setView/.test(code);
+const hasConstraints = /constraints\\s*:/.test(code);
 const problems = [];
 if (bad) problems.push('external asset extension referenced in src/');
 if (!hasContract) problems.push('no design-contract.js');
 if (!hasSeed) problems.push('no deterministic seed');
 if (!hasParts) problems.push('part registry missing (names + meshesPerPart)');
 if (!hasHook) problems.push('no window.__showpiece inspection hook (parts/anchors/setView/seek)');
+if (!hasConstraints) problems.push('no constraints[] in the contract');
 if (problems.length) { console.error('AUDIT FAIL:\\n- ' + problems.join('\\n- ')); process.exit(1); }
 console.log('AUDIT OK — code-only, contract present, seed present, part registry present, inspection hook present,', files.length, 'source files');
+`,
+
+  'scripts/check-contract.mjs': `#!/usr/bin/env node
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const target = process.argv[2] || 'src/design-contract.js';
+const mod = await import(pathToFileURL(path.resolve(target)).href);
+const C = mod.CONTRACT;
+const list = (C && C.constraints) || [];
+if (!list.length) { console.log('No constraints declared.'); process.exit(0); }
+
+let failed = 0;
+for (const fn of list) {
+  const r = fn(C.dims, C);
+  if (r && r.ok) console.log('ok     ' + (r.msg || ''));
+  else { console.error('FAIL   ' + ((r && r.msg) || 'constraint failed')); failed++; }
+}
+console.log(failed ? failed + ' failed' : 'All ' + list.length + ' constraints pass');
+process.exit(failed ? 1 : 0);
 `,
 
   'README.md': `# Showpiece

@@ -58,7 +58,8 @@ Then start a new session and ask for a code-only 3D model.
 ```bash
 node scripts/scaffold.mjs ./my-showpiece
 cd my-showpiece && npm install && npm run dev
-npm run verify
+npm run check      # contract constraints, no browser
+npm run verify     # code-only audit
 ```
 
 The scaffold creates a minimal Vite + Three.js project with a design contract, a generator kit, a semantic model, a studio-light renderer and a `window.__showpiece` inspection hook. It refuses to overwrite an existing directory. It does not install packages or start servers for you.
@@ -92,6 +93,7 @@ references/
   verification.md              look at the render; gates beyond build-pass
 scripts/
   scaffold.mjs                 create a starter project
+  check-contract.mjs           run the constraint list without a browser
   capture.mjs                  freeze the clock, shoot review views, check the part tree
 SOURCES.md                     where each technique was learned, with credits
 ```

@@ -56,6 +56,8 @@ The dangerous overlap is the phrase **参数化建模 / parametric modeling**: a
 
 Centralize metric dimensions, unit scale, palette, seed and the part registry in one file. Downstream code consumes the contract; it never invents a number. One unit should mean a stated real quantity (1 unit = 1 cm of body length, 1 unit = 1 m of building height).
 
+Then add the two things a list of numbers cannot express. A **level schedule** for anything that stands up: every horizontal datum in one table, so no height is computed inline. And a **constraint list** for the clearances you worked out by hand — two correct dimensions can still overlap, and the build should refuse rather than render the collision. `node <skill-dir>/scripts/check-contract.mjs <path>` runs the list without a browser.
+
 Read [references/design-contract.md](references/design-contract.md) when authoring or reviewing the contract.
 
 ### 2. Derive the shape vocabulary from structure
@@ -78,7 +80,7 @@ A few generators used everywhere beat forty one-off shapes. Read [references/geo
 
 ### 4. Assemble semantically, structure before ornament
 
-Every part gets a stable name. Declare the tree in two layers: `names` — what a reader can point at — and `meshesPerPart` — how many meshes each one compiles to. A window built from a frame, a pane and a sill is **one named part and three meshes**. Report both totals; a contract that claims 36 parts while the scene holds 98 meshes cannot be checked. Anchors are the single coupling point between geometry and data — a hotspot, lesson step or attachment that names a missing anchor must **fail loudly**, never disappear silently. Lay the load-bearing structure first; ornament installs last. Openings are real voids, not dark decals. Where several layers share a contour (opening, rim, glass), they share the same UV outline so they cannot drift.
+Every part gets a stable name. Declare the tree in two layers: `names` — what a reader can point at — and `meshesPerPart` — how many meshes each one compiles to. A window built from a frame, a pane and a sill is **one named part and three meshes**. Report both totals; a contract that claims 36 parts while the scene holds 98 meshes cannot be checked. Anchors are the single coupling point between geometry and data — a hotspot, lesson step or attachment that names a missing anchor must **fail loudly**, never disappear silently. Lay the load-bearing structure first; ornament installs last. Openings are real voids, not dark decals — cut them into the wall geometry with `wallWithOpenings` ([references/geometry-generators.md](references/geometry-generators.md#openings-cut-the-wall-do-not-paste-a-decal)), and put the glass behind the wall plane. Where several layers share a contour (opening, rim, glass), they share the same UV outline so they cannot drift.
 
 Read [references/semantic-assembly.md](references/semantic-assembly.md).
 

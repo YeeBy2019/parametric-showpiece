@@ -56,7 +56,8 @@ cp -r parametric-showpiece ~/.claude/skills/parametric-showpiece
 ```bash
 node scripts/scaffold.mjs ./my-showpiece
 cd my-showpiece && npm install && npm run dev
-npm run verify
+npm run check      # 契约约束，不用开浏览器
+npm run verify     # 纯代码审计
 ```
 
 脚手架会创建最小的 Vite + Three.js 项目：设计契约、生成器工具箱、语义化模型、摄影棚布光渲染器，以及 `window.__showpiece` 检查钩子。它拒绝覆盖已有目录，也不会替你安装依赖或启动服务。
@@ -90,6 +91,7 @@ references/
   verification.md              看渲染结果；超越 build-pass 的检查
 scripts/
   scaffold.mjs                 创建起步项目
+  check-contract.mjs           不开浏览器，直接跑契约约束
   capture.mjs                  冻结时钟、拍标准视角、核对零件树
 SOURCES.md                     每手技法的来源与署名
 ```

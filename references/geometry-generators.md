@@ -40,6 +40,36 @@ Mesh a signed distance field for organic volumes that cannot be expressed as sec
 - Meshing is expensive: build off the main thread (Web Worker) or bake offline.
 - SDF primitives are also excellent as debug views: showing the primitives makes a complex organic form legible and reviewable.
 
+## Openings: cut the wall, do not paste a decal
+
+"Openings are real voids" is only true if the wall has holes. A solid box with dark quads on its face reads correctly at 30 m and fails at 3 m — the frame floats, the "hole" catches the same light as the wall, and an orbit reveals there is nothing behind it.
+
+Build the wall as one extruded shape with holes:
+
+```js
+export function wallWithOpenings(width, height, thickness, openings) {
+  const outline = new THREE.Shape();
+  outline.moveTo(-width / 2, 0);
+  outline.lineTo(width / 2, 0);
+  outline.lineTo(width / 2, height);
+  outline.lineTo(-width / 2, height);
+  outline.closePath();
+
+  for (const hole of openings) outline.holes.push(hole); // each already placed at its x/y
+
+  return new THREE.ExtrudeGeometry(outline, { depth: thickness, bevelEnabled: false });
+}
+```
+
+Rules that keep it usable:
+
+- **One wall, one geometry.** Twelve windows means twelve holes in one shape, not twelve pasted frames.
+- The hole is the *opening*, not the frame. Frames are separate thin extrusions sitting proud of the wall.
+- Put glass 0.15–0.25 m behind the wall plane, so a grazing view shows depth instead of a flat dark patch.
+- 24–32 segments per arch is enough at architectural distance; more just costs vertices.
+
+Failure it prevents: openings that read as black paint, and interiors that vanish when the camera moves off-axis.
+
 ## Failure patterns worth memorizing
 
 - `Math.pow(negative, 2.35)` is `NaN`. Tiles that overshoot the eave push `t` past 1 and an entire roof silently disappears. Clamp `t` and handle overshoot as a separate linear term.
