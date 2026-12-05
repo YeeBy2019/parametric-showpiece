@@ -56,6 +56,11 @@ export const CONTRACT = {
 
   levels: { base: 0, top: 2 },
 
+  // Countable facts that define the subject. capture.mjs checks these.
+  invariants: [
+    { name: 'body parts', pattern: 'body', count: 1 },
+  ],
+
   motion: { periodSeconds: 12 },
 
   // Clearances and adjacencies that must hold. buildModel() refuses to run when one fails.
@@ -218,6 +223,7 @@ const hasParts = /parts\\s*:\\s*\\[/.test(code)
 const hasHook = /__showpiece/.test(code) && /setView/.test(code);
 const hasConstraints = /constraints\\s*:/.test(code);
 const runsConstraints = /CONTRACT\\.constraints/.test(code);
+const hasInvariants = /invariants\\s*:/.test(code);
 const problems = [];
 if (bad) problems.push('external asset extension referenced in src/');
 if (!hasContract) problems.push('no design-contract.js');
@@ -226,6 +232,7 @@ if (!hasParts) problems.push('part registry missing (names + meshesPerPart)');
 if (!hasHook) problems.push('no window.__showpiece inspection hook (parts/anchors/setView/seek)');
 if (!hasConstraints) problems.push('no constraints[] in the contract');
 if (!runsConstraints) problems.push('buildModel never runs CONTRACT.constraints');
+if (!hasInvariants) problems.push('no invariants[] in the contract');
 if (problems.length) { console.error('AUDIT FAIL:\\n- ' + problems.join('\\n- ')); process.exit(1); }
 console.log('AUDIT OK — code-only, contract present, seed present, part registry present, inspection hook present,', files.length, 'source files');
 `,

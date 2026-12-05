@@ -109,6 +109,8 @@ const info = await page.evaluate(() => {
     missing: declared.filter((n) => !actual.includes(n)),
     undeclared: actual.filter((n) => !declared.includes(n)),
     anchors: Object.keys(s.anchors || {}),
+    partNames: actual,
+    invariants: s.contract?.invariants || [],
     triangles: Math.round(triangles),
     meshCount,
     views: s.views || [],
@@ -132,6 +134,18 @@ for (const v of views) {
   const file = path.join(outDir, `${v}.png`);
   await page.screenshot({ path: file });
   shots.push(file);
+}
+
+if (info.hook) {
+  for (const inv of info.invariants) {
+    const re = new RegExp('^' + String(inv.pattern).replace('{index}', '\\d+') + '$');
+    const found = info.partNames.filter((n) => re.test(n)).length;
+    if (found !== inv.count) {
+      errors.push(`invariant ${inv.name}: expected ${inv.count}, found ${found}`);
+    } else {
+      console.log(`ok     ${inv.name}: ${found}`);
+    }
+  }
 }
 
 const report = {

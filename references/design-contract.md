@@ -78,6 +78,22 @@ Quality tiers need the same treatment. Editing one tier's budget tends to leave 
 
 In this run that constraint caught a real mistake: `hero` eye facets were reduced from 42 to 24 while `high` stayed at 30. The build refused before a single frame was rendered.
 
+## Domain invariants: facts that must survive the build
+
+Geometry constraints catch collisions. They do not catch a clock face with eleven hour markers, a spider with six legs, or a six-string guitar with five strings. Every subject has a handful of countable facts that define what it *is*. Write them down before modelling and make the capture gate check them.
+
+```js
+invariants: [
+  { name: 'hour markers', pattern: 'clock_hourMarker{index}', count: 12 },
+  { name: 'hands',        pattern: 'clock_hand{index}',        count: 3 },
+  { name: 'bells',        pattern: 'clock_bell{index}',        count: 1 },
+],
+```
+
+`{index}` becomes `\d+` in the matcher. Registered part names must follow the declared pattern exactly — this is why naming rules are part of the contract. A model that looks convincing but has eleven hour markers is wrong, and no amount of visual polish changes that.
+
+Invariants belong in the contract, not in prose. If you find yourself counting parts in the render by eye, promote that count to an invariant before you continue.
+
 ## Levels: a building is a stack of heights, not a part tree
 
 A machine is organised by parts. A building is organised by levels. Write the level schedule before placing a single window:

@@ -14,6 +14,12 @@ node <skill-dir>/scripts/capture.mjs http://localhost:5173 --out captures
 
 The report records unit, declared parts, mesh count, triangle count, anchors, views and console errors — the numbers a reviewer would otherwise have to take on trust.
 
+## Check the domain facts first
+
+Before judging light or silhouette, check the things that make the subject *this* subject: twelve hour markers on a clock, eight legs on a spider, six strings on a guitar, two towers on a west front. A render can be beautifully lit and still be factually wrong, and a viewer notices the wrong count before they notice the material.
+
+Write these as `invariants` in the contract and let `capture.mjs` verify the counts against registered part names. Anything a reviewer would be annoyed by should be machine-checkable. Geometry constraints answer "do the parts agree with each other"; invariants answer "is this actually the thing we promised".
+
 ## Review in three passes, not one
 
 Six rounds of correction on a 300-part cathedral fell into three distinct classes. Run them separately; a single "does it look right" pass misses most of them.
