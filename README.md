@@ -36,7 +36,7 @@ The cost is that pure code does not reach the realism of a 3D scan. What it buys
 
 Full rules live in [SKILL.md](SKILL.md) and [references/](references/).
 
-The same eight moves at building scale — 196 meshes, three recessed portals, a sixteen-spoke rose, two towers over a 58 m nave, all derived from one two-centred arch generator:
+The same eight moves at building scale — 332 meshes, three portals cut as real openings, a twelve-spoke rose in coloured glass, flying buttresses, carved figures, a 56 m nave and a semicircular apse. All derived from one two-centred arch generator and ten contract constraints:
 
 ![A gothic cathedral west front built entirely in code](assets/cathedral-west-front.png)
 

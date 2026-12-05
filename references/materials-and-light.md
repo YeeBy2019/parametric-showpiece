@@ -26,6 +26,24 @@ Generate at load time from noise and Canvas2D: wallpaper, laminate, linen weave,
 - Surface micro-detail (punctures, striae, pubescence, hexagonal ommatidia, hexagonal ommatidia normal maps) can be generated from a small deterministic function and shared across many parts.
 - If transparent glass is in front of something, there must actually be something there — real geometry behind the glass gives refraction, occlusion and internal shading real content.
 
+### UV scale is a contract, not a texture setting
+
+The same texture on a `BoxGeometry`, a `LatheGeometry` and an `ExtrudeGeometry` produces three different stone sizes. Box maps every face to 0..1; Lathe maps profile length to v; **Extrude maps the front face in world units**. Tiling `repeat.set(8, 8)` therefore makes the courses microscopic on an extruded facade while they look right on a box tower.
+
+Put `tileMeters` in the contract — how many metres one texture repeat covers — and have **every generator** write UVs in `worldUnits / tileMeters`:
+
+```js
+const uv = g.attributes.uv;
+const pos = g.attributes.position;
+for (let i = 0; i < uv.count; i++) {
+  uv.setXY(i, pos.getX(i) / tileMeters, pos.getY(i) / tileMeters);
+}
+```
+
+Box needs it too: its 0..1 faces must be scaled by the face's real dimensions. Keep `texture.repeat` at (1,1) and let geometry carry the scale, otherwise two material instances with different repeats silently disagree.
+
+Signs this is wrong: the facade reads as flat colour while the towers show courses; stone block size changes between a wall and a pilaster; a texture that looked right on the generator alone vanishes on the assembled building.
+
 ## A generated studio world
 
 Metal and glass only look expensive when the environment contains legible bright and dark structure.

@@ -217,6 +217,7 @@ const hasParts = /parts\\s*:\\s*\\[/.test(code)
   || (/names\\s*:\\s*\\[/.test(code) && /meshesPerPart\\s*:/.test(code));
 const hasHook = /__showpiece/.test(code) && /setView/.test(code);
 const hasConstraints = /constraints\\s*:/.test(code);
+const runsConstraints = /CONTRACT\\.constraints/.test(code);
 const problems = [];
 if (bad) problems.push('external asset extension referenced in src/');
 if (!hasContract) problems.push('no design-contract.js');
@@ -224,6 +225,7 @@ if (!hasSeed) problems.push('no deterministic seed');
 if (!hasParts) problems.push('part registry missing (names + meshesPerPart)');
 if (!hasHook) problems.push('no window.__showpiece inspection hook (parts/anchors/setView/seek)');
 if (!hasConstraints) problems.push('no constraints[] in the contract');
+if (!runsConstraints) problems.push('buildModel never runs CONTRACT.constraints');
 if (problems.length) { console.error('AUDIT FAIL:\\n- ' + problems.join('\\n- ')); process.exit(1); }
 console.log('AUDIT OK — code-only, contract present, seed present, part registry present, inspection hook present,', files.length, 'source files');
 `,

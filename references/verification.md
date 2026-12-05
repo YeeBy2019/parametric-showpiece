@@ -14,6 +14,16 @@ node <skill-dir>/scripts/capture.mjs http://localhost:5173 --out captures
 
 The report records unit, declared parts, mesh count, triangle count, anchors, views and console errors — the numbers a reviewer would otherwise have to take on trust.
 
+## Review in three passes, not one
+
+Six rounds of correction on a 300-part cathedral fell into three distinct classes. Run them separately; a single "does it look right" pass misses most of them.
+
+1. **Silhouette and mass.** Grey-box materials, flat light. Is the building a building, or a facade propped up like a stage set? Walk front / three-quarter / aerial / rear. Fix proportion and volume here — no material work rescues a flat wall.
+2. **Substance and light.** Still no detail. Check that stone courses are visible at the actual display size, that lit and shadowed faces separate, and that glass reads as glass. Overexposed stone looks like cardboard even with perfect geometry.
+3. **Detail and scale.** Only now add tracery, figures, gargoyles and finials. Put a human-height cue (1.8 m) in frame for anything over 20 m tall; without it a 75 m spire and a 25 m one look identical on screen.
+
+Capture each pass. The images form a record of what was actually checked, not just a final beauty shot.
+
 ## Gates that catch what tests miss
 
 Run these before calling a model done:
