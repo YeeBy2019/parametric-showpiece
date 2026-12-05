@@ -62,6 +62,22 @@ Write `msg` as a neutral description of what was compared, not as a description 
 
 Write a constraint the moment you compute a clearance by hand. **If you had to think about it, it belongs in the list.** Overlap bugs are invisible in a passing build and obvious in a render — by then you have already written the geometry.
 
+Quality tiers need the same treatment. Editing one tier's budget tends to leave the others stale, which silently breaks the promise that `hero → crowd` degrades gracefully:
+
+```js
+(d) => {
+  const tiers = Object.values(d.tier);
+  return {
+    ok: tiers.every((t, i) => i === 0 || (
+      t.eyeFacets <= tiers[i - 1].eyeFacets && t.punctures <= tiers[i - 1].punctures
+    )),
+    msg: 'quality tiers must decrease monotonically',
+  };
+}
+```
+
+In this run that constraint caught a real mistake: `hero` eye facets were reduced from 42 to 24 while `high` stayed at 30. The build refused before a single frame was rendered.
+
 ## Levels: a building is a stack of heights, not a part tree
 
 A machine is organised by parts. A building is organised by levels. Write the level schedule before placing a single window:
